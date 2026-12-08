@@ -210,16 +210,16 @@ Submit a link to your GitHub repository and evidence of a successful Ansible dep
 
 ## Final Exam Checklist
 
-- [ ] The provided application has been cloned into a repository I can modify.
-- [ ] My Dockerfile successfully builds an image.
-- [ ] My Ansible playbook installs Docker automatically.
-- [ ] My Ansible playbook clones or updates the application repository.
-- [ ] My Ansible playbook builds the image and starts the container.
-- [ ] I can execute my playbook again without creating duplicate containers or encountering container-name conflicts.
-- [ ] All five `curl` tests have been successfully completed inside my Google Cloud VM.
-- [ ] My README documents the deployment process.
-- [ ] All required files have been committed and pushed to GitHub.
-- [ ] No passwords, private keys, or tokens are included in my repository.
+- [X] The provided application has been cloned into a repository I can modify.
+- [X] My Dockerfile successfully builds an image.
+- [X] My Ansible playbook installs Docker automatically.
+- [X] My Ansible playbook clones or updates the application repository.
+- [X] My Ansible playbook builds the image and starts the container.
+- [X] I can execute my playbook again without creating duplicate containers or encountering container-name conflicts.
+- [X] All five `curl` tests have been successfully completed inside my Google Cloud VM.
+- [X] My README documents the deployment process.
+- [X] All required files have been committed and pushed to GitHub.
+- [X] No passwords, private keys, or tokens are included in my repository.
 
 ## Important Notes
 

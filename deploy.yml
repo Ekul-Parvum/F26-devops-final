@@ -38,7 +38,7 @@
     # So this is where we will install docker from.
     - name: Add Docker repository to Apt sources
       ansible.builtin.apt_repository:
-        repo: "deb [arch={{ ansible_architecture }} signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+        repo: "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
         state: present
         filename: docker
 
@@ -77,14 +77,14 @@
       ansible.builtin.git:
         repo: 'https://github.com/Ekul-Parvum/F26-devops-final.git'
         dest: /opt/url-shortener
-        version: main
+        version: master
         
     - name: build url-shortener
       community.docker.docker_image:
         name: url-shortener
         source: build
         build:
-          path: /home/ubuntu/url-shortener
+          path: /opt/url-shortener
 
     - name: Run URL shortener
       community.docker.docker_container:

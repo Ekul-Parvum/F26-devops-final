@@ -1,0 +1,95 @@
+---
+- name: install-url-shortener
+  hosts: all
+  become: yes
+  
+  tasks:
+    # sudo apt update
+    - name: ensure cash updated
+      ansible.builtin.apt:
+        update_cache: yes
+    
+    # install all the random dependincies like git
+    - name: install git
+      ansible.builtin.apt:
+        name: 
+          - git
+        state: present
+
+    # ---------- Code for installing docker:
+    # ----- Code from: https://dev.to/lovestaco/install-docker-with-ansible-on-ubuntu-official-repo-docker-compose-578b
+    # I wrote the comments my self - making sure I know what this does.
+
+    # Create the GPG key - like SSH key
+    - name: Create Docker GPG key directory
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: "0755"
+
+    # Get Docker's GPG key
+    - name: Download Docker's official GPG key
+      ansible.builtin.get_url:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        dest: /etc/apt/keyrings/docker.asc
+        mode: "0644"
+
+    # I think this is linking to the docker repository
+    # So this is where we will install docker from.
+    - name: Add Docker repository to Apt sources
+      ansible.builtin.apt_repository:
+        repo: "deb [arch={{ ansible_architecture }} signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+        state: present
+        filename: docker
+
+    # Sudo apt update
+    - name: Update apt cache after adding Docker repository
+      ansible.builtin.apt:
+        update_cache: yes
+
+    # Acually install docker
+    - name: Install Docker and Docker Compose
+      ansible.builtin.package:
+        name:
+          - docker-ce
+          - docker-ce-cli
+          - containerd.io
+          - docker-buildx-plugin
+          - docker-compose-plugin
+        state: present
+
+    # Test if docker is actually there
+    - name: Ensure Docker service is enabled and started
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: yes
+
+    # And add user to docker group
+    - name: Add ubuntu user to docker group
+      ansible.builtin.user:
+        name: ubuntu
+        groups: docker
+        append: yes
+    # --------------------
+
+    - name: clone git repository
+      ansible.builtin.git:
+        repo: 'https://github.com/Ekul-Parvum/F26-devops-final.git'
+        dest: /opt/url-shortener
+        version: main
+        
+    - name: build url-shortener
+      community.docker.docker_image:
+        name: url-shortener
+        source: build
+        build:
+          path: /home/ubuntu/url-shortener
+
+    - name: Run URL shortener
+      community.docker.docker_container:
+        name: url-shortener
+        image: url-shortener
+        state: started
+        ports:
+          - "3000:3000"
